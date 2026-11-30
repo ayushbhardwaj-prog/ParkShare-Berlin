@@ -1,336 +1,133 @@
-\# 🅿️ ParkShare Berlin
+# ParkShare Berlin
 
+### Smart parking discovery and private parking-space sharing prototype
 
+ParkShare Berlin is a web-based prototype for discovering parking options across Berlin and for listing privately owned parking spaces. The interface brings map-based discovery, renter/owner account flows, booking navigation and demo verification screens into one application.
 
-\### Smart Parking Discovery \& Sharing Platform
+> **Project status:** University project prototype. It is not a live booking or payment service. Availability and listing information should be checked independently.
 
+## Screenshots
 
+### Find parking
+![ParkShare Berlin parking map](screenshots/parking-map.jpg)
 
-ParkShare Berlin is a web-based smart parking platform designed to make finding and sharing parking spaces easier in Berlin, Germany.
+The discovery view displays a Berlin map with parking markers and a nearby-parking list. The screenshot shows OpenStreetMap-sourced parking records and tariff information.
 
+### Sign in
+![ParkShare account sign-in](screenshots/sign-in.jpg)
 
+The account dialog provides sign-in and account-creation entry points for renters and parking-space owners.
 
-The project combines parking discovery, location-based services, user authentication and parking booking functionality into one platform. It aims to connect parking space owners with drivers looking for convenient parking options.
+### List a private parking space
+![List your private parking spot](screenshots/list-parking-spot.jpg)
 
+The listing form captures a title, parking type, Berlin address, coordinates, daily price, availability dates and a demo proof-of-ownership/authorization document.
 
+### Verification center
+![ParkShare verification center](screenshots/verification-center.jpg)
 
-\---
+The verification screen demonstrates renter driving-licence and parking-owner document submission flows. The interface explicitly identifies these as demo checks; it does not provide real identity verification or secure document storage.
 
+## Features shown in the prototype
 
+- Map-based parking discovery across Berlin.
+- Nearby parking results and parking-category filters.
+- Browser location action in the parking-discovery interface.
+- Sign-in and account-creation interface.
+- Separate renter and owner account concepts.
+- Private parking-space listing form.
+- Booking and verification navigation.
+- Demo document-submission flows for renters and parking owners.
+- Parking data import script for Berlin parking information.
 
-\## 🚀 Features
+## Technology
 
+- **Backend:** Python, Flask, Flask-CORS
+- **Frontend:** HTML, CSS and JavaScript
+- **Mapping:** Leaflet and OpenStreetMap
+- **Data storage:** SQLite (local development)
+- **HTTP requests:** Requests
 
-
-\### 📍 Parking Discovery
-
-\- Interactive map-based parking discovery.
-
-\- OpenStreetMap integration for geographical visualization.
-
-\- Location-based parking discovery using browser geolocation.
-
-\- Parking data import functionality using OpenStreetMap data.
-
-
-
-\### 👤 User Authentication
-
-\- User registration and login.
-
-\- Separate owner and renter roles.
-
-\- Password hashing for account security.
-
-\- Token-based authentication.
-
-\- Persistent authentication state in the frontend.
-
-
-
-\### 🚗 Parking Management \& Bookings
-
-\- Parking space management for owners.
-
-\- Booking requests from renters.
-
-\- Vehicle registration details during booking.
-
-\- Booking time and availability management.
-
-\- Owners can accept or reject booking requests.
-
-\- Booking conflict and overlapping-time checks.
-
-\- Dedicated booking management for users.
-
-
-
-\### 🗺️ Location \& Mapping
-
-\- OpenStreetMap-based geographical data.
-
-\- Interactive map interface.
-
-\- Location-aware parking discovery.
-
-
-
-\---
-
-
-
-\## 🛠️ Technology Stack
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Backend development |
-
-| Flask | REST API and application backend |
-
-| SQLite | Local database storage |
-
-| HTML | Frontend structure |
-
-| CSS | Frontend styling |
-
-| JavaScript | Frontend functionality |
-
-| Leaflet | Interactive maps |
-
-| OpenStreetMap | Mapping and geographical data |
-
-| Flask-CORS | Cross-origin communication |
-
-| Requests | External API requests |
-
-
-
-\---
-
-
-
-\## 🏗️ Project Structure
-
-
+## Repository structure
 
 ```text
-
 ParkShare-Berlin/
-
-│
-
 ├── app.py
-
-├── parkshare\_app\_auth\_bookings.py
-
-├── import\_berlin\_parking.py
-
-├── parkshare\_berlin\_auth\_booking\_frontend.html
-
+├── parkshare_app_auth_bookings.py
+├── import_berlin_parking.py
+├── parkshare_berlin_auth_booking_frontend.html
 ├── requirements.txt
-
 ├── .gitignore
-
-│
-
-└── README.md
-
+├── README.md
+└── screenshots/
+    ├── parking-map.jpg
+    ├── sign-in.jpg
+    ├── list-parking-spot.jpg
+    └── verification-center.jpg
 ```
 
+## Setup
 
+1. Clone the repository:
 
-\*\*Main components:\*\*
+   ```bash
+   git clone https://github.com/ayushbhardwaj-prog/ParkShare-Berlin.git
+   cd ParkShare-Berlin
+   ```
 
+2. Create and activate a virtual environment:
 
+   ```bash
+   python -m venv .venv
+   ```
 
-\- `app.py` – Main Flask application.
+   Windows PowerShell:
 
-\- `parkshare\_app\_auth\_bookings.py` – Authentication and booking functionality.
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-\- `import\_berlin\_parking.py` – Parking data import functionality.
+   macOS/Linux:
 
-\- `parkshare\_berlin\_auth\_booking\_frontend.html` – Web frontend and user interface.
+   ```bash
+   source .venv/bin/activate
+   ```
 
+3. Install dependencies:
 
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-\---
+4. Start the Flask backend using the entry point configured in the source code:
 
+   ```bash
+   python app.py
+   ```
 
+5. Open `parkshare_berlin_auth_booking_frontend.html` in a browser or serve it with a local development server, following the backend URL/configuration used by the frontend.
 
-\## ⚙️ Installation \& Setup
+> **Note:** The exact local run configuration may depend on the current Flask entry point and frontend API URL. Check the source configuration if the frontend cannot reach the backend.
 
+## Data and privacy
 
+The local SQLite database is intentionally excluded from this public repository. Run the project’s data-import workflow locally if you need to populate a development database. Do not commit real user records, credentials, private documents or production secrets.
 
-\### 1. Clone the repository
+The verification interface labels document submission as a demo and states that files are not uploaded or securely stored. Use dummy documents only when demonstrating this prototype.
 
+## Future work
 
+- Add a documented, repeatable database initialization and seed-data workflow.
+- Improve parking search, filtering and distance-based discovery.
+- Add reliable availability updates and booking lifecycle handling.
+- Implement secure document storage and a real verification provider before handling genuine identity documents.
+- Add automated tests, deployment configuration and API documentation.
 
-```bash
+## Developer
 
-git clone https://github.com/ayushbhardwaj-prog/ParkShare-Berlin.git
+**Ayush Bhardwaj**  
+GitHub: [ayushbhardwaj-prog](https://github.com/ayushbhardwaj-prog)
 
-```
+---
 
-
-
-\### 2. Navigate into the project
-
-
-
-```bash
-
-cd ParkShare-Berlin
-
-```
-
-
-
-\### 3. Create a virtual environment
-
-
-
-```bash
-
-python -m venv venv
-
-```
-
-
-
-Activate it on Windows:
-
-
-
-```powershell
-
-.\\venv\\Scripts\\Activate
-
-```
-
-
-
-\### 4. Install dependencies
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### 5. Start the Flask application
-
-
-
-```bash
-
-python app.py
-
-```
-
-
-
-\### 6. Open the frontend
-
-
-
-Open `parkshare\_berlin\_auth\_booking\_frontend.html` using Visual Studio Code Live Server.
-
-
-
-\---
-
-
-
-\## 🗄️ Database
-
-
-
-ParkShare uses SQLite for local data persistence.
-
-
-
-The database is generated and populated locally rather than included in the public GitHub repository.
-
-
-
-The project includes a separate parking data import script for working with Berlin parking data.
-
-
-
-\---
-
-
-
-\## 🔮 Future Improvements
-
-
-
-\- Real-time parking availability updates.
-
-\- Integration of live parking occupancy information.
-
-\- Payment gateway integration.
-
-\- Improved parking search and filtering.
-
-\- Distance-based parking recommendations.
-
-\- Cloud deployment and scalable backend infrastructure.
-
-\- Automated booking notifications.
-
-\- Improved owner and renter dashboards.
-
-
-
-\---
-
-
-
-\## 🎯 Project Objective
-
-
-
-The objective of ParkShare Berlin is to explore how location-based technologies and web application development can help address everyday urban parking challenges.
-
-
-
-The project demonstrates practical implementation of backend development, database management, authentication, API integration, geographical data and interactive frontend development.
-
-
-
-\---
-
-
-
-\## 👨‍💻 Developer
-
-
-
-\*\*Ayush Bhardwaj\*\*
-
-
-
-Computer Science Student | Software Development
-
-
-
-GitHub: https://github.com/ayushbhardwaj-prog
-
-
-
-\---
-
-
-
-\*ParkShare Berlin is an academic software development project and prototype. Parking information and availability should not be considered guaranteed real-time data.\*
-
+*ParkShare Berlin is an academic software-development prototype.*
